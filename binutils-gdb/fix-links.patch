@@ -1,0 +1,23 @@
+From d1fc2a60e9466730139d66c97b98f568f3927847 Mon Sep 17 00:00:00 2001
+From: Wouter Wijsman <wwijsman@live.nl>
+Date: Sat, 5 Dec 2026 19:00:49 +0100
+Subject: [PATCH] Create relative symlinks instead of hardlinks for binutils
+ tools
+
+---
+ binutils/Makefile.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/binutils/Makefile.in b/binutils/Makefile.in
+index 1546e9b569a..ee3c48c32d0 100644
+--- a/binutils/Makefile.in
++++ b/binutils/Makefile.in
+@@ -2029,7 +2029,7 @@ install-exec-local: install-binPROGRAMS $(bin_PROGRAMS) $(noinst_PROGRAMS)
+ 	    k=`echo $$j | sed '$(transform)'`; \
+ 	    if [ "$(bindir)/$$k" != "$(tooldir)/bin/$$j" ]; then \
+ 	      rm -f $(DESTDIR)$(tooldir)/bin/$$j$(EXEEXT); \
+-	      ln $(DESTDIR)$(bindir)/$$k$(EXEEXT) $(DESTDIR)$(tooldir)/bin/$$j$(EXEEXT) >/dev/null 2>/dev/null \
++	      ln -sfr $(DESTDIR)$(bindir)/$$k$(EXEEXT) $(DESTDIR)$(tooldir)/bin/$$j$(EXEEXT) >/dev/null 2>/dev/null \
+ 		|| $(INSTALL_PROGRAM_ENV) $(LIBTOOL) --mode=install $(INSTALL_PROGRAM) $$i$(EXEEXT) $(DESTDIR)$(tooldir)/bin/$$j$(EXEEXT); \
+ 	    fi; \
+ 	  else true; \
