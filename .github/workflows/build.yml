@@ -58,7 +58,7 @@ jobs:
     - name: Install Fedora build dependencies
       if: startsWith(matrix.os, 'fedora')
       run: |
-        dnf -y install gcc gcc-c++ meson bsdtar pkgconf git sudo fakeroot curl gpgme texinfo flex bison gmp-devel mpfr-devel readline-devel file
+        dnf -y install gcc gcc-c++ meson bsdtar pkgconf git sudo fakeroot curl gpgme texinfo flex bison gmp-devel mpfr-devel readline-devel file patch
         useradd build
 
     - uses: actions/checkout@v6
@@ -112,7 +112,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, ubuntu-26.04-arm, macos-latest, macos-15-intel]
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel]
       fail-fast: false
 
     steps:
