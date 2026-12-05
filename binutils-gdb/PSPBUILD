@@ -40,8 +40,7 @@ build() {
     TARG_XTRA_OPTS="--with-gmp=$(brew --prefix gmp) --with-mpfr=$(brew --prefix mpfr) --with-system-zlib"
   fi
 
-  mkdir -p build
-  cd build
+  rm -rf build && mkdir -p build && cd build
 
   ../configure \
     --prefix="/" \
